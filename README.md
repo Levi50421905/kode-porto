@@ -1,87 +1,88 @@
-# Pustaka Proyek Terbuka
+# Kode Porto
 
-<img src="images/icon1.png" width="150" alt="Logo" style="display: block; margin: 0 auto;">
+<img src="assets/icon1.png" width="120" alt="Logo" />
 
+Tempat berbagi karya dari bagian **Proyek** di [levialfrz.netlify.app](https://levialfrz.netlify.app): kode sumber dan hasil desain yang boleh diunduh dan dipakai publik.
 
-[![GitHub stars](https://img.shields.io/github/stars/levi50421905/kode-porto?style=flat-square)](https://github.com/levi50421905/kode-porto/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/levi50421905/kode-porto?style=flat-square)](https://github.com/levi50421905/kode-porto/network/members)
-[![GitHub issues](https://img.shields.io/github/issues/levi50421905/kode-porto?style=flat-square)](https://github.com/levi50421905/kode-porto/issues)
-[![GitHub license](https://img.shields.io/github/license/levi50421905/kode-porto?style=flat-square)](https://github.com/levi50421905/kode-porto/blob/main/LICENSE)
+Proyek yang sudah punya repository sendiri (misalnya MySkripsi, F1 Hub, Sonarix, todo-app) tidak disalin ke sini. Repo ini khusus untuk karya yang tidak punya repository sendiri.
 
-> Kumpulan proyek open source untuk digunakan publik
-
-## Daftar Isi
-
-- [Tentang Repository](#tentang-repository)
-- [Struktur Repository](#struktur-repository)
-- [Daftar Proyek](#daftar-proyek)
-- [Cara Menggunakan](#cara-menggunakan)
-- [Lisensi](#lisensi)
-- [Kontak](#kontak)
-
-## Tentang Repository
-
-Repository ini berisi berbagai proyek yang telah dikembangkan dan dibagikan untuk digunakan oleh publik. Setiap folder berisi proyek yang berbeda dengan dokumentasi dan kode yang lengkap.
-
-## Struktur Repository
+## Struktur
 
 ```
-root/
-│
-├── images/                 # Gambar untuk README utama
-│   └── icon1.png
-│
-├── ProyekA
-│
-├── ProyekB
-│
-├── ProyekC
-│
-├── LICENSE                 # Lisensi repository
-└── README.md               # File ini
+kode-porto/
+├── web/             # Proyek web
+│   ├── crud-ci3/    # Web Galeri Foto Pribadi (CodeIgniter 3)
+│   └── todolist/    # Web Manajemen Tugas
+├── mobile/          # Proyek aplikasi mobile
+├── desktop/         # Proyek aplikasi desktop
+├── design/          # Hasil desain (UI, logo, poster, dll.)
+├── assets/          # Gambar untuk README ini
+├── projects.json    # Daftar karya, dibaca oleh website
+├── projects.schema.json
+└── LICENSE
 ```
 
-## Daftar Proyek
+Kategori folder mengikuti kategori di website: `web`, `mobile`, `desktop`, dan `design`. Nama folder proyek sama dengan **id proyek di website**, jadi alamat folder bisa ditebak dari id-nya: `<kategori>/<id>`.
 
-- CRUD_CI3
-- TODOLIST
+## Daftar karya
 
-## Cara Menggunakan
+| Karya | Kategori | Folder | Demo |
+|---|---|---|---|
+| Web Galeri Foto Pribadi (CRUD CodeIgniter 3) | Web | [`web/crud-ci3`](web/crud-ci3) | - |
+| Web Manajemen Tugas | Web | [`web/todolist`](web/todolist) | [my-todolist-ar.netlify.app](https://my-todolist-ar.netlify.app/) |
 
-### Clone Repository Lengkap
+## Dipakai oleh website
+
+Website mengambil daftar karya dari `projects.json` lewat alamat mentah GitHub:
+
+```
+https://raw.githubusercontent.com/Levi50421905/kode-porto/main/projects.json
+```
+
+Contoh mengambil datanya:
+
+```js
+const BASE = 'https://raw.githubusercontent.com/Levi50421905/kode-porto/main';
+const { projects } = await fetch(`${BASE}/projects.json`).then(r => r.json());
+
+for (const p of projects) {
+  const folder = `https://github.com/Levi50421905/kode-porto/tree/main/${p.path}`;
+  // p.files berisi file yang bisa diunduh langsung: `${BASE}/${file.path}`
+}
+```
+
+## Menambah karya baru
+
+1. Buat folder `<kategori>/<id>/`. Pakai id yang sama dengan di website, huruf kecil dan tanda hubung (contoh: `design/logo-noter`).
+2. Isi folder dengan kode atau file desain, plus `README.md` singkat (lihat [`design/README.md`](design/README.md) untuk contoh desain).
+3. Tambahkan entri ke `projects.json` sesuai `projects.schema.json`.
+4. Tambahkan baris di tabel **Daftar karya** di atas.
+
+## Mengunduh
+
+Seluruh repo:
 
 ```bash
-git clone https://github.com/levi50421905/kode-porto.git
-cd repository
+git clone https://github.com/Levi50421905/kode-porto.git
 ```
 
-### Unduh Proyek Tertentu
+Satu folder saja, misalnya `web/todolist`:
 
 ```bash
-# Menggunakan svn untuk mengunduh folder tertentu dari GitHub
-svn checkout https://github.com/username/repository/trunk/ProyekA
-cd ProyekA
+git clone --filter=blob:none --sparse https://github.com/Levi50421905/kode-porto.git
+cd kode-porto
+git sparse-checkout set web/todolist
 ```
 
-### Menjalankan Proyek
-
-Setiap proyek memiliki instruksi menjalankan spesifik yang dapat ditemukan di README masing-masing proyek.
+Atau buka foldernya lewat [download-directory.github.io](https://download-directory.github.io/) dan tempel alamat folder GitHub-nya.
 
 ## Lisensi
 
-Repository ini dilisensikan di bawah [Nama Lisensi]. Silakan lihat file [LICENSE](LICENSE) untuk informasi lebih lanjut.
+Kode di repo ini memakai lisensi [MIT](LICENSE). Pustaka pihak ketiga di dalamnya (CodeIgniter, Bootstrap, jQuery, Font Awesome) tetap memakai lisensinya masing-masing.
 
 ## Kontak
 
-Nama Anda - [@LeviAlfarezzi](https://instagram.com/levialfrz_) - levialfarezzi.dev@gmail.com
-
-Project Link: [https://github.com/levi50421905/kode-porto](https://github.com/levi50421905/kode-porto)
-
-Website Pribadi: [@Levialfrz](https://levialfrz.netlify.app)
-
----
-
-![Showcase](images/myskripsiss.png)
-![Showcase](images/imgp1.png)
-
-Terakhir diperbarui: Mei 2025
+- Website: [levialfrz.netlify.app](https://levialfrz.netlify.app)
+- GitHub: [@Levi50421905](https://github.com/Levi50421905)
+- Instagram: [@levialfrz_](https://instagram.com/levialfrz_)
+- Email: levialfarezzi.dev@gmail.com
