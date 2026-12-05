@@ -1,0 +1,49 @@
+{
+  "$schema": "./projects.schema.json",
+  "repository": "https://github.com/Levi50421905/kode-porto",
+  "rawBase": "https://raw.githubusercontent.com/Levi50421905/kode-porto/main",
+  "updated": "2026-12-05",
+  "projects": [
+    {
+      "id": "crud-ci3",
+      "title": "Web Galeri Foto Pribadi (CRUD CodeIgniter 3)",
+      "category": "web",
+      "type": "code",
+      "path": "web/crud-ci3",
+      "description": "Aplikasi galeri foto berbasis CodeIgniter 3 dengan fitur CRUD: upload, tampil, edit, dan hapus foto. Dibuat untuk praktikum Sistem Multimedia di Universitas Gunadarma.",
+      "techStack": [
+        "PHP 7.4",
+        "CodeIgniter 3",
+        "MySQL",
+        "Bootstrap 4",
+        "jQuery",
+        "Apache"
+      ],
+      "date": "2025-05-09",
+      "demoLink": "",
+      "docsLink": "https://levialfrz.netlify.app/assets/project/Web/Dokumentasi/crud-ci3.html",
+      "files": []
+    },
+    {
+      "id": "todolist",
+      "title": "Web Manajemen Tugas",
+      "category": "web",
+      "type": "code",
+      "path": "web/todolist",
+      "description": "Aplikasi to-do list untuk mencatat, mengelola, dan memantau progres tugas. Front-end HTML/CSS/JS, back-end Express + MongoDB Atlas.",
+      "techStack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Node.js",
+        "Express",
+        "MongoDB Atlas"
+      ],
+      "date": "2023-12-10",
+      "demoLink": "https://my-todolist-ar.netlify.app/",
+      "docsLink": "https://levialfrz.netlify.app/assets/project/Web/Dokumentasi/todolist.html",
+      "files": [],
+      "cover": "web/todolist/cover.png"
+    }
+  ]
+}

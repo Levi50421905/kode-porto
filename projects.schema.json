@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "kode-porto project index",
+  "type": "object",
+  "required": ["repository", "rawBase", "projects"],
+  "properties": {
+    "repository": { "type": "string" },
+    "rawBase": { "type": "string" },
+    "updated": { "type": "string" },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "category", "type", "path"],
+        "properties": {
+          "id": { "type": "string", "description": "Sama dengan id proyek di website" },
+          "title": { "type": "string" },
+          "category": { "enum": ["web", "mobile", "desktop", "design"] },
+          "type": { "enum": ["code", "design"], "description": "code = kode sumber, design = file/hasil desain" },
+          "path": { "type": "string", "description": "Folder proyek, relatif dari root repo" },
+          "description": { "type": "string" },
+          "techStack": { "type": "array", "items": { "type": "string" } },
+          "date": { "type": "string", "description": "YYYY-MM-DD" },
+          "demoLink": { "type": "string" },
+          "docsLink": { "type": "string" },
+          "cover": { "type": "string", "description": "Path gambar sampul, relatif dari root repo" },
+          "files": {
+            "type": "array",
+            "description": "File yang bisa diunduh langsung (terutama untuk desain)",
+            "items": {
+              "type": "object",
+              "required": ["name", "path"],
+              "properties": {
+                "name": { "type": "string" },
+                "path": { "type": "string" },
+                "format": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
