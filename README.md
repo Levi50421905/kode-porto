@@ -4,7 +4,7 @@
 
 Tempat berbagi karya dari bagian **Proyek** di [levialfrz.netlify.app](https://levialfrz.netlify.app): kode sumber dan hasil desain yang boleh diunduh dan dipakai publik.
 
-Proyek yang sudah punya repository sendiri (misalnya MySkripsi, F1 Hub, Sonarix, todo-app) tidak disalin ke sini. Repo ini khusus untuk karya yang tidak punya repository sendiri.
+Repo ini juga jadi **katalog** semua karya yang sudah jadi. Karya tanpa repository sendiri disimpan langsung di sini. Karya yang punya repository sendiri tidak disalin, cukup didaftarkan di `projects.json` dengan tautan ke repository aslinya.
 
 ## Struktur
 
@@ -16,7 +16,7 @@ kode-porto/
 ├── mobile/          # Proyek aplikasi mobile
 ├── desktop/         # Proyek aplikasi desktop
 ├── design/          # Hasil desain (UI, logo, poster, dll.)
-├── assets/          # Gambar untuk README ini
+├── assets/          # Logo dan gambar sampul
 ├── projects.json    # Daftar karya, dibaca oleh website
 ├── projects.schema.json
 └── LICENSE
@@ -26,10 +26,22 @@ Kategori folder mengikuti kategori di website: `web`, `mobile`, `desktop`, dan `
 
 ## Daftar karya
 
+### Disimpan di repo ini
+
 | Karya | Kategori | Folder | Demo |
 |---|---|---|---|
 | Web Galeri Foto Pribadi (CRUD CodeIgniter 3) | Web | [`web/crud-ci3`](web/crud-ci3) | - |
 | Web Manajemen Tugas | Web | [`web/todolist`](web/todolist) | [my-todolist-ar.netlify.app](https://my-todolist-ar.netlify.app/) |
+
+### Punya repository sendiri
+
+| Karya | Kategori | Repository | Demo / Unduh |
+|---|---|---|---|
+| My Skripsi | Web | [MySkripsi](https://github.com/Levi50421905/MySkripsi) | [myskripsi-ar.netlify.app](https://myskripsi-ar.netlify.app/) |
+| TypeScript Todo App | Web | [todo-app](https://github.com/Levi50421905/todo-app) | [todo-app-ar23.vercel.app](https://todo-app-ar23.vercel.app/) |
+| F1 Hub Dashboard | Web | [f1-hub](https://github.com/Levi50421905/f1-hub) | [f1-hub-ar.vercel.app](https://f1-hub-ar.vercel.app) |
+| F1 Hub Mobile | Mobile | [F1-Hub-Mobile-APP](https://github.com/Levi50421905/F1-Hub-Mobile-APP) | [APK v2.0.0](https://github.com/Levi50421905/F1-Hub-Mobile-APP/releases/download/v2.0.0/f1-hub-v2.0.0.apk) |
+| Sonarix | Desktop | [Music-Player-Sonarix](https://github.com/Levi50421905/Music-Player-Sonarix) | [Rilis v1.2.3](https://github.com/Levi50421905/Music-Player-Sonarix/releases/tag/v1.2.3) |
 
 ## Dipakai oleh website
 
@@ -46,17 +58,31 @@ const BASE = 'https://raw.githubusercontent.com/Levi50421905/kode-porto/main';
 const { projects } = await fetch(`${BASE}/projects.json`).then(r => r.json());
 
 for (const p of projects) {
-  const folder = `https://github.com/Levi50421905/kode-porto/tree/main/${p.path}`;
+  // Tombol "Kode": folder di repo ini, atau repository sendiri
+  const codeLink = p.type === 'repo'
+    ? p.repoLink
+    : `https://github.com/Levi50421905/kode-porto/tree/main/${p.path}`;
+
+  // Gambar sampul: path di repo ini, atau URL lengkap
+  const cover = p.cover && !p.cover.startsWith('http') ? `${BASE}/${p.cover}` : p.cover;
+
   // p.files berisi file yang bisa diunduh langsung: `${BASE}/${file.path}`
 }
 ```
 
 ## Menambah karya baru
 
+**Karya yang disimpan di sini (kode atau desain):**
+
 1. Buat folder `<kategori>/<id>/`. Pakai id yang sama dengan di website, huruf kecil dan tanda hubung (contoh: `design/logo-noter`).
 2. Isi folder dengan kode atau file desain, plus `README.md` singkat (lihat [`design/README.md`](design/README.md) untuk contoh desain).
 3. Tambahkan entri ke `projects.json` sesuai `projects.schema.json`.
 4. Tambahkan baris di tabel **Daftar karya** di atas.
+
+**Karya yang punya repository sendiri:**
+
+1. Tambahkan entri ke `projects.json` dengan `"type": "repo"` dan `repoLink` berisi alamat repository-nya. Tidak perlu membuat folder.
+2. Tambahkan baris di tabel **Punya repository sendiri** di atas.
 
 ## Mengunduh
 
@@ -78,7 +104,7 @@ Atau buka foldernya lewat [download-directory.github.io](https://download-direct
 
 ## Lisensi
 
-Kode di repo ini memakai lisensi [MIT](LICENSE). Pustaka pihak ketiga di dalamnya (CodeIgniter, Bootstrap, jQuery, Font Awesome) tetap memakai lisensinya masing-masing.
+Kode yang disimpan di repo ini memakai lisensi [MIT](LICENSE). Pustaka pihak ketiga di dalamnya (CodeIgniter, Bootstrap, jQuery, Font Awesome) tetap memakai lisensinya masing-masing. Proyek yang punya repository sendiri mengikuti lisensi di repository tersebut.
 
 ## Kontak
 

@@ -5,6 +5,48 @@
   "updated": "2026-12-05",
   "projects": [
     {
+      "id": "todolist",
+      "title": "Web Manajemen Tugas",
+      "category": "web",
+      "type": "code",
+      "path": "web/todolist",
+      "description": "Aplikasi to-do list untuk mencatat, mengelola, dan memantau progres tugas. Front-end HTML/CSS/JS, back-end Express + MongoDB Atlas.",
+      "techStack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Node.js",
+        "Express",
+        "MongoDB Atlas"
+      ],
+      "date": "2023-12-10",
+      "demoLink": "https://my-todolist-ar.netlify.app/",
+      "docsLink": "https://levialfrz.netlify.app/assets/project/Web/Dokumentasi/todolist.html",
+      "files": [],
+      "cover": "web/todolist/cover.png"
+    },
+    {
+      "id": "my-skripsi",
+      "title": "My Skripsi",
+      "category": "web",
+      "type": "repo",
+      "repoLink": "https://github.com/Levi50421905/MySkripsi",
+      "description": "Aplikasi web untuk membantu proses manajemen skripsi antara mahasiswa dan dosen.",
+      "techStack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Node.js",
+        "Express.js",
+        "MongoDB Atlas",
+        "JWT"
+      ],
+      "date": "2025-02-25",
+      "demoLink": "https://myskripsi-ar.netlify.app/",
+      "docsLink": "https://levialfrz.netlify.app/assets/project/Web/Dokumentasi/my-skripsi.html",
+      "cover": "assets/myskripsiss.png"
+    },
+    {
       "id": "crud-ci3",
       "title": "Web Galeri Foto Pribadi (CRUD CodeIgniter 3)",
       "category": "web",
@@ -25,25 +67,81 @@
       "files": []
     },
     {
-      "id": "todolist",
-      "title": "Web Manajemen Tugas",
+      "id": "todo-app",
+      "title": "TypeScript Todo App",
       "category": "web",
-      "type": "code",
-      "path": "web/todolist",
-      "description": "Aplikasi to-do list untuk mencatat, mengelola, dan memantau progres tugas. Front-end HTML/CSS/JS, back-end Express + MongoDB Atlas.",
+      "type": "repo",
+      "repoLink": "https://github.com/Levi50421905/todo-app",
+      "description": "Aplikasi manajemen tugas berbasis React + TypeScript untuk belajar konsep TypeScript tingkat menengah: enum, interface, generics, hingga class pattern.",
       "techStack": [
-        "HTML",
-        "CSS",
-        "JavaScript",
+        "TypeScript",
+        "React 19",
+        "Vite",
+        "Vercel CLI",
         "Node.js",
-        "Express",
-        "MongoDB Atlas"
+        "CSS-in-JS"
       ],
-      "date": "2023-12-10",
-      "demoLink": "https://my-todolist-ar.netlify.app/",
-      "docsLink": "https://levialfrz.netlify.app/assets/project/Web/Dokumentasi/todolist.html",
-      "files": [],
-      "cover": "web/todolist/cover.png"
+      "date": "2026-03-06",
+      "demoLink": "https://todo-app-ar23.vercel.app/",
+      "docsLink": "https://levialfrz.netlify.app/assets/project/Web/Dokumentasi/todo-app.html"
+    },
+    {
+      "id": "f1-hub",
+      "title": "F1 Hub Dashboard",
+      "category": "web",
+      "type": "repo",
+      "repoLink": "https://github.com/Levi50421905/f1-hub",
+      "description": "Dashboard Formula 1 yang menampilkan data balapan otomatis: klasemen driver, jadwal race dengan jam WIB, hasil balapan, dan fitur tebak podium multiplayer.",
+      "techStack": [
+        "Next.js 14",
+        "Vercel",
+        "Jolpica API",
+        "Redis",
+        "CSS-in-JS",
+        "PWA"
+      ],
+      "date": "2026-03-14",
+      "demoLink": "https://f1-hub-ar.vercel.app",
+      "docsLink": "https://levialfrz.netlify.app/assets/project/Web/Dokumentasi/f1-hub.html"
+    },
+    {
+      "id": "f1-hub-mobile",
+      "title": "F1 Hub Mobile",
+      "category": "mobile",
+      "type": "repo",
+      "repoLink": "https://github.com/Levi50421905/F1-Hub-Mobile-APP",
+      "description": "Aplikasi Android Formula 1 berbahasa Indonesia: jadwal dalam WIB/WITA/WIT, klasemen, detail race, berita dari tiga sumber, live timing, dan glossary 254 istilah.",
+      "techStack": [
+        "React Native",
+        "Expo SDK 54",
+        "TypeScript",
+        "Jolpica API",
+        "AsyncStorage",
+        "Expo Router"
+      ],
+      "date": "2026-11-14",
+      "installLink": "https://github.com/Levi50421905/F1-Hub-Mobile-APP/releases/download/v2.0.0/f1-hub-v2.0.0.apk",
+      "docsLink": "https://levialfrz.netlify.app/assets/project/Mobile/dokumentasi/f1-hub-mobile.html",
+      "cover": "https://levialfrz.netlify.app/images/f1hub-cover.jpg"
+    },
+    {
+      "id": "sonarix-dokumentasi",
+      "title": "Sonarix",
+      "category": "desktop",
+      "type": "repo",
+      "repoLink": "https://github.com/Levi50421905/Music-Player-Sonarix",
+      "description": "Music player desktop yang fokus ke file lokal, bukan streaming.",
+      "techStack": [
+        "Tauri",
+        "React",
+        "TypeScript",
+        "SQLite",
+        "Howler.js"
+      ],
+      "date": "2026-07-01",
+      "installLink": "https://github.com/Levi50421905/Music-Player-Sonarix/releases/tag/v1.2.3",
+      "docsLink": "https://levialfrz.netlify.app/assets/project/Desktop/dokumentasi/sonarix-dokumentasi.html",
+      "cover": "https://res.cloudinary.com/dwfeojfde/image/upload/v1783591969/sonarix_icon_1024_qrxgbp.png"
     }
   ]
 }
