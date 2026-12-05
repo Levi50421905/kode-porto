@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "kode-porto project index",
+  "type": "object",
+  "required": [
+    "repository",
+    "rawBase",
+    "projects"
+  ],
+  "properties": {
+    "repository": {
+      "type": "string"
+    },
+    "rawBase": {
+      "type": "string"
+    },
+    "updated": {
+      "type": "string"
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "category",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Sama dengan id proyek di website"
+          },
+          "title": {
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "web",
+              "mobile",
+              "desktop",
+              "design"
+            ]
+          },
+          "type": {
+            "enum": [
+              "code",
+              "design",
+              "repo"
+            ],
+            "description": "code = kode ada di folder repo ini, design = file desain di repo ini, repo = proyek punya repository sendiri (lihat repoLink)"
+          },
+          "path": {
+            "type": "string",
+            "description": "Folder proyek, relatif dari root repo. Wajib untuk type code dan design."
+          },
+          "description": {
+            "type": "string"
+          },
+          "techStack": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "date": {
+            "type": "string",
+            "description": "YYYY-MM-DD"
+          },
+          "demoLink": {
+            "type": "string"
+          },
+          "docsLink": {
+            "type": "string"
+          },
+          "cover": {
+            "type": "string",
+            "description": "Gambar sampul: path relatif dari root repo, atau URL lengkap"
+          },
+          "files": {
+            "type": "array",
+            "description": "File yang bisa diunduh langsung (terutama untuk desain)",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "path"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "format": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "repoLink": {
+            "type": "string",
+            "description": "Alamat repository sendiri. Wajib untuk type repo."
+          },
+          "installLink": {
+            "type": "string",
+            "description": "Tautan unduhan aplikasi (APK, installer, halaman Releases)"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "repo"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "repoLink"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "code",
+                    "design"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "path"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}
