@@ -26,27 +26,6 @@
       "cover": "web/todolist/cover.png"
     },
     {
-      "id": "my-skripsi",
-      "title": "My Skripsi",
-      "category": "web",
-      "type": "repo",
-      "repoLink": "https://github.com/Levi50421905/MySkripsi",
-      "description": "Aplikasi web untuk membantu proses manajemen skripsi antara mahasiswa dan dosen.",
-      "techStack": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Node.js",
-        "Express.js",
-        "MongoDB Atlas",
-        "JWT"
-      ],
-      "date": "2025-02-25",
-      "demoLink": "https://myskripsi-ar.netlify.app/",
-      "docsLink": "https://levialfrz.netlify.app/assets/project/Web/Dokumentasi/my-skripsi.html",
-      "cover": "assets/myskripsiss.png"
-    },
-    {
       "id": "crud-ci3",
       "title": "Web Galeri Foto Pribadi (CRUD CodeIgniter 3)",
       "category": "web",

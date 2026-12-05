@@ -37,7 +37,6 @@ Kategori folder mengikuti kategori di website: `web`, `mobile`, `desktop`, dan `
 
 | Karya | Kategori | Repository | Demo / Unduh |
 |---|---|---|---|
-| My Skripsi | Web | [MySkripsi](https://github.com/Levi50421905/MySkripsi) | [myskripsi-ar.netlify.app](https://myskripsi-ar.netlify.app/) |
 | TypeScript Todo App | Web | [todo-app](https://github.com/Levi50421905/todo-app) | [todo-app-ar23.vercel.app](https://todo-app-ar23.vercel.app/) |
 | F1 Hub Dashboard | Web | [f1-hub](https://github.com/Levi50421905/f1-hub) | [f1-hub-ar.vercel.app](https://f1-hub-ar.vercel.app) |
 | F1 Hub Mobile | Mobile | [F1-Hub-Mobile-APP](https://github.com/Levi50421905/F1-Hub-Mobile-APP) | [APK v2.0.0](https://github.com/Levi50421905/F1-Hub-Mobile-APP/releases/download/v2.0.0/f1-hub-v2.0.0.apk) |
