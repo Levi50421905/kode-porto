@@ -16,6 +16,10 @@ kode-porto/
 ├── mobile/          # Proyek aplikasi mobile
 ├── desktop/         # Proyek aplikasi desktop
 ├── design/          # Hasil desain (UI, logo, poster, dll.)
+│   ├── arus/        # Template presentasi
+│   ├── lentera/     # Template web portofolio
+│   ├── netra/       # Template web product specialist oftalmologi
+│   └── saji/        # Aplikasi kasir rumah makan
 ├── assets/          # Logo dan gambar sampul
 ├── projects.json    # Daftar karya, dibaca oleh website
 ├── projects.schema.json
@@ -32,6 +36,10 @@ Kategori folder mengikuti kategori di website: `web`, `mobile`, `desktop`, dan `
 |---|---|---|---|
 | Web Galeri Foto Pribadi (CRUD CodeIgniter 3) | Web | [`web/crud-ci3`](web/crud-ci3) | - |
 | Web Manajemen Tugas | Web | [`web/todolist`](web/todolist) | [my-todolist-ar.netlify.app](https://my-todolist-ar.netlify.app/) |
+| Arus — Template Presentasi | Desain | [`design/arus`](design/arus) | [PDF](design/arus/source/arus.pdf) |
+| Lentera — Template Portofolio | Desain | [`design/lentera`](design/lentera) | - |
+| Netra — Template Web Product Specialist Oftalmologi | Desain | [`design/netra`](design/netra) | - |
+| Saji — Aplikasi Kasir Rumah Makan | Desain | [`design/saji`](design/saji) | - |
 
 ### Punya repository sendiri
 
