@@ -2,7 +2,7 @@
   "$schema": "./projects.schema.json",
   "repository": "https://github.com/Levi50421905/kode-porto",
   "rawBase": "https://raw.githubusercontent.com/Levi50421905/kode-porto/main",
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "projects": [
     {
       "id": "todolist",
@@ -121,6 +121,97 @@
       "installLink": "https://github.com/Levi50421905/Music-Player-Sonarix/releases/tag/v1.2.3",
       "docsLink": "https://levialfrz.netlify.app/assets/project/Desktop/dokumentasi/sonarix-dokumentasi.html",
       "cover": "https://res.cloudinary.com/dwfeojfde/image/upload/v1783591969/sonarix_icon_1024_qrxgbp.png"
+    },
+    {
+      "id": "arus",
+      "title": "Arus — Template Presentasi",
+      "category": "design",
+      "type": "design",
+      "path": "design/arus",
+      "description": "Template presentasi 10 slide dengan palet navy dan turquoise untuk presentasi kuliah, pitch proyek, atau materi teknologi.",
+      "techStack": [
+        "HTML",
+        "CSS"
+      ],
+      "date": "2026-12-06",
+      "cover": "design/arus/cover.png",
+      "files": [
+        {
+          "name": "Presentasi (PDF)",
+          "path": "design/arus/source/arus.pdf",
+          "format": "pdf"
+        },
+        {
+          "name": "Presentasi (HTML)",
+          "path": "design/arus/source/arus.html",
+          "format": "html"
+        }
+      ]
+    },
+    {
+      "id": "lentera",
+      "title": "Lentera — Template Portofolio",
+      "category": "design",
+      "type": "design",
+      "path": "design/lentera",
+      "description": "Template website portofolio satu halaman: perkenalan, karya pilihan, tentang, tulisan terbaru, dan kontak. Responsif sampai layar HP.",
+      "techStack": [
+        "HTML",
+        "CSS"
+      ],
+      "date": "2026-12-06",
+      "cover": "design/lentera/cover.png",
+      "files": [
+        {
+          "name": "Template (HTML)",
+          "path": "design/lentera/source/index.html",
+          "format": "html"
+        }
+      ]
+    },
+    {
+      "id": "netra",
+      "title": "Netra — Template Web Product Specialist Oftalmologi",
+      "category": "design",
+      "type": "design",
+      "path": "design/netra",
+      "description": "Template website pribadi untuk product specialist alat dan obat mata: layanan, katalog produk per kategori, pengalaman, dan formulir permintaan demo.",
+      "techStack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "date": "2026-12-06",
+      "cover": "design/netra/cover.png",
+      "files": [
+        {
+          "name": "Template (HTML)",
+          "path": "design/netra/source/index.html",
+          "format": "html"
+        }
+      ]
+    },
+    {
+      "id": "saji",
+      "title": "Saji — Aplikasi Kasir Rumah Makan",
+      "category": "design",
+      "type": "design",
+      "path": "design/saji",
+      "description": "Desain aplikasi kasir untuk rumah makan di tablet: cari dan filter menu, keranjang pesanan, pajak otomatis, dan pembayaran Tunai, QRIS, atau Debit.",
+      "techStack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "date": "2026-12-06",
+      "cover": "design/saji/cover.png",
+      "files": [
+        {
+          "name": "Prototipe (HTML)",
+          "path": "design/saji/source/index.html",
+          "format": "html"
+        }
+      ]
     }
   ]
 }

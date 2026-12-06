@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arus — Template Presentasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<style>
+:root {
+  --navy: #0B1B33;
+  --navy-2: #132A4A;
+  --paper: #F4F7FA;
+  --card: #FBFCFD;
+  --ocean: #3498DB;
+  --ocean-ink: #1F6FB2;
+  --teal: #2EC4B6;
+  --body-light: #4A5568;
+  --body-dark: #BFD3E6;
+  --line: #D5DFEA;
+}
+
+section {
+  padding: 128px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Inter', Arial, sans-serif;
+  background: var(--paper);
+  color: var(--navy);
+}
+section.light { background: var(--paper); color: var(--navy); }
+section.dark { background: var(--navy); color: var(--paper); }
+section.accent { background: var(--teal); color: var(--navy); }
+section.has-foot { padding: 128px 128px 160px; }
+
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; margin: 0; }
+h1 { font-size: 120px; line-height: 1.0; font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 72px; line-height: 1.05; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 56px; }
+h3 { font-size: 32px; line-height: 1.2; font-weight: 600; margin-bottom: 12px; }
+p { font-size: 32px; line-height: 1.45; margin: 0; }
+section.light p, section.light li { color: var(--body-light); }
+section.dark p, section.dark li { color: var(--body-dark); }
+ul { margin: 0; padding-left: 36px; }
+li { font-size: 32px; line-height: 1.45; margin-bottom: 16px; }
+
+.eyebrow { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 24px; }
+section.light .eyebrow { color: var(--ocean-ink); }
+section.dark .eyebrow { color: var(--teal); }
+section.accent .eyebrow { color: var(--navy); }
+.lead { font-size: 44px; line-height: 1.3; }
+section.light .lead { color: var(--navy); }
+section.dark .lead { color: var(--paper); }
+.small { font-size: 24px; line-height: 1.4; }
+
+/* Brand mark */
+.brand { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 700; letter-spacing: 0.04em; }
+section.dark .brand { color: var(--paper); }
+section.light .brand { color: var(--navy); }
+.hl { color: var(--teal); }
+section.light .hl { color: var(--ocean-ink); }
+.spacer { flex: 1; }
+
+/* Footer band */
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; }
+section.light .foot .small { color: var(--body-light); }
+section.dark .foot .small { color: var(--body-dark); }
+
+/* Cover */
+.cover-art { position: absolute; right: 0; top: 0; width: 820px; height: 1080px; }
+.cover-title { max-width: 1080px; margin-bottom: 32px; }
+.cover-sub { max-width: 980px; margin-bottom: 48px; }
+section.dark .byline { color: var(--teal); font-size: 24px; font-weight: 600; letter-spacing: 0.06em; }
+
+/* Agenda */
+.agenda { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 96px; }
+.agenda-item { display: flex; gap: 32px; align-items: flex-start; border-top: 2px solid var(--line); padding-top: 32px; }
+.agenda-num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; color: var(--ocean-ink); line-height: 1.1; min-width: 80px; }
+
+/* Section divider */
+.divider-num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 120px; font-weight: 700; color: var(--teal); line-height: 1; margin-bottom: 40px; }
+.divider-bar { width: 160px; height: 8px; background: var(--ocean); margin-bottom: 48px; }
+
+/* Two columns */
+.cols { display: flex; gap: 112px; flex: 1; }
+.col-left { width: 720px; }
+.col-right { flex: 1; display: flex; flex-direction: column; gap: 32px; }
+
+/* Cards */
+.cards { display: flex; gap: 40px; }
+.card { flex: 1; background: var(--card); border-top: 8px solid var(--ocean); border-radius: 16px; padding: 48px 40px; box-shadow: 0 12px 32px rgba(11, 27, 51, 0.08); }
+.card .card-tag { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 600; color: var(--ocean-ink); margin-bottom: 24px; }
+.card.teal { border-top-color: var(--teal); }
+.card.navy { border-top-color: var(--navy); }
+
+/* Big numbers */
+.stats { display: flex; gap: 0; flex: 1; align-items: center; }
+.stat { flex: 1; padding: 0 56px; border-left: 2px solid var(--navy-2); }
+.stat:first-child { padding-left: 0; border-left: none; }
+.stat-num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 120px; font-weight: 700; color: var(--teal); line-height: 1; margin-bottom: 24px; }
+
+/* Image + text */
+.media { display: flex; gap: 96px; align-items: center; flex: 1; }
+.media-img { width: 820px; height: 640px; object-fit: cover; border-radius: 24px; background: #DCE6EF; }
+.media-text { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+
+/* Steps */
+.steps { display: flex; gap: 40px; margin-top: 24px; }
+.step { flex: 1; border-top: 4px solid var(--ocean); padding-top: 40px; }
+.step-num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; color: var(--ocean-ink); margin-bottom: 24px; }
+
+/* Quote */
+.quote { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 72px; line-height: 1.15; font-weight: 600; color: var(--navy); max-width: 1500px; margin-bottom: 56px; }
+section.accent .attrib { color: var(--navy); font-size: 32px; font-weight: 600; }
+.quote-mark { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 120px; font-weight: 700; color: var(--navy); line-height: 0.8; }
+
+/* Closing */
+.contacts { display: flex; gap: 80px; margin-top: 56px; }
+.contact-label { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+section.dark .contact-label { color: var(--teal); }
+section.dark .contact-value { color: var(--paper); font-size: 32px; }
+
+/* Motion: plain rules are the finished look */
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+@keyframes fadein { from { opacity: 0; } }
+.anim { animation: rise 0.6s ease-out both; }
+.fade { animation: fadein 0.9s ease-out both; }
+.d1 { animation-delay: 0.12s; }
+.d2 { animation-delay: 0.24s; }
+.d3 { animation-delay: 0.36s; }
+.d4 { animation-delay: 0.48s; }
+
+/* Viewer: tiap slide 1920x1080, diperkecil sesuai lebar layar */
+html, body { margin: 0; background: #0E1626; }
+.deck { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 0; }
+.frame { width: calc(1920px * var(--s)); height: calc(1080px * var(--s)); overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,.35); }
+.frame > section { width: 1920px; height: 1080px; position: relative; overflow: hidden; transform: scale(var(--s)); transform-origin: 0 0; }
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { background: none; }
+  .deck { display: block; padding: 0; }
+  .frame { --s: 1 !important; box-shadow: none; page-break-after: always; break-after: page; }
+  * { animation: none !important; }
+}
+</style>
+</head>
+<body>
+<main class="deck">
+<div class="frame">
+<section id="cover" class="dark cover" data-transition="fade">
+<svg class="cover-art fade" aria-label="Pola lingkaran dan gelombang dekoratif" viewBox="0 0 820 1080" xmlns="http://www.w3.org/2000/svg"><circle cx="760" cy="540" r="460" fill="none" stroke="#132A4A" stroke-width="2"/><circle cx="760" cy="540" r="360" fill="none" stroke="#1F3D66" stroke-width="2"/><circle cx="760" cy="540" r="260" fill="none" stroke="#3498DB" stroke-width="3" stroke-dasharray="6 14"/><circle cx="760" cy="540" r="160" fill="#2EC4B6" opacity="0.9"/><path d="M120 900 C 300 820, 460 980, 640 900 S 900 820, 1000 880" fill="none" stroke="#3498DB" stroke-width="4"/><path d="M120 950 C 300 870, 460 1030, 640 950 S 900 870, 1000 930" fill="none" stroke="#2EC4B6" stroke-width="2" opacity="0.7"/></svg>
+<p class="brand anim">[Logo<span class="hl">.</span>]</p>
+<div class="spacer"></div>
+<p class="eyebrow anim d1">[Kategori] · [Bulan Tahun]</p>
+<h1 class="cover-title anim d2">[Judul Presentasi Ditulis di Sini]</h1>
+<p class="lead cover-sub anim d3">[Satu kalimat subjudul yang menjelaskan isi presentasi.]</p>
+<p class="byline anim d4">[Nama Pembicara] · [Organisasi]</p>
+
+</section>
+</div>
+<div class="frame">
+<section id="agenda" class="light has-foot">
+<p class="eyebrow anim">Agenda</p>
+<h2 class="anim d1">Yang akan kita bahas</h2>
+<div class="agenda">
+<div class="agenda-item anim d1"><p class="agenda-num">01</p><div><h3>[Topik pertama]</h3><p>[Penjelasan singkat satu baris.]</p></div></div>
+<div class="agenda-item anim d2"><p class="agenda-num">02</p><div><h3>[Topik kedua]</h3><p>[Penjelasan singkat satu baris.]</p></div></div>
+<div class="agenda-item anim d3"><p class="agenda-num">03</p><div><h3>[Topik ketiga]</h3><p>[Penjelasan singkat satu baris.]</p></div></div>
+<div class="agenda-item anim d4"><p class="agenda-num">04</p><div><h3>[Topik keempat]</h3><p>[Penjelasan singkat satu baris.]</p></div></div>
+</div>
+<div class="foot"><p class="small">[Nama] · [Judul Presentasi]</p><p class="small">02</p></div>
+</section>
+</div>
+<div class="frame">
+<section id="bagian" class="dark" data-transition="fade">
+<div class="spacer"></div>
+<p class="divider-num anim">01</p>
+<div class="divider-bar anim d1"></div>
+<h2 class="anim d2">[Nama Bagian]</h2>
+<p class="lead anim d3" style="max-width:1200px">[Satu kalimat yang mengantar penonton ke bagian ini.]</p>
+<div class="spacer"></div>
+
+</section>
+</div>
+<div class="frame">
+<section id="konten" class="light has-foot">
+<p class="eyebrow anim">[Label Bagian]</p>
+<div class="cols">
+<div class="col-left"><h2 class="anim d1">[Pernyataan utama slide ini dalam satu kalimat]</h2></div>
+<div class="col-right">
+<p class="anim d2">[Paragraf pendukung: jelaskan konteks atau alasan di balik pernyataan di kiri, dua sampai tiga kalimat.]</p>
+<ul class="anim d3">
+<li>[Poin pendukung pertama]</li>
+<li>[Poin pendukung kedua]</li>
+<li>[Poin pendukung ketiga]</li>
+</ul>
+</div>
+</div>
+<div class="foot"><p class="small">[Nama] · [Judul Presentasi]</p><p class="small">04</p></div>
+</section>
+</div>
+<div class="frame">
+<section id="kartu" class="light has-foot">
+<p class="eyebrow anim">[Label Bagian]</p>
+<h2 class="anim d1">[Tiga hal yang perlu diketahui]</h2>
+<div class="cards">
+<div class="card anim d1"><p class="card-tag">01 · [Kategori]</p><h3>[Judul kartu pertama]</h3><p class="small">[Dua sampai tiga kalimat penjelasan singkat untuk poin ini.]</p></div>
+<div class="card teal anim d2"><p class="card-tag">02 · [Kategori]</p><h3>[Judul kartu kedua]</h3><p class="small">[Dua sampai tiga kalimat penjelasan singkat untuk poin ini.]</p></div>
+<div class="card navy anim d3"><p class="card-tag">03 · [Kategori]</p><h3>[Judul kartu ketiga]</h3><p class="small">[Dua sampai tiga kalimat penjelasan singkat untuk poin ini.]</p></div>
+</div>
+<div class="foot"><p class="small">[Nama] · [Judul Presentasi]</p><p class="small">05</p></div>
+</section>
+</div>
+<div class="frame">
+<section id="angka" class="dark has-foot">
+<p class="eyebrow anim">[Label Bagian]</p>
+<h2 class="anim d1">[Angka-angka kunci]</h2>
+<div class="stats">
+<div class="stat anim d1"><p class="stat-num">[00%]</p><h3>[Label metrik]</h3><p class="small">[Konteks singkat angka ini.]</p></div>
+<div class="stat anim d2"><p class="stat-num">[000]</p><h3>[Label metrik]</h3><p class="small">[Konteks singkat angka ini.]</p></div>
+<div class="stat anim d3"><p class="stat-num">[0,0×]</p><h3>[Label metrik]</h3><p class="small">[Konteks singkat angka ini.]</p></div>
+</div>
+<div class="foot"><p class="small">Sumber: [sumber data]</p><p class="small">06</p></div>
+</section>
+</div>
+<div class="frame">
+<section id="gambar" class="light has-foot">
+<div class="media">
+<div class="media-img fade" role="img" aria-label="Tempat gambar" style="width:820px;height:640px;flex:none;display:flex;align-items:center;justify-content:center;font-size:24px;color:#4A5568">[Ganti dengan gambar: screenshot proyek atau foto]</div>
+<div class="media-text">
+<p class="eyebrow anim">[Label Bagian]</p>
+<h2 class="anim d1" style="margin-bottom:0">[Judul untuk gambar ini]</h2>
+<p class="anim d2">[Jelaskan apa yang terlihat di gambar dan kenapa itu penting, dua sampai tiga kalimat.]</p>
+</div>
+</div>
+<div class="foot"><p class="small">[Nama] · [Judul Presentasi]</p><p class="small">07</p></div>
+
+</section>
+</div>
+<div class="frame">
+<section id="langkah" class="light has-foot">
+<p class="eyebrow anim">[Label Bagian]</p>
+<h2 class="anim d1">[Alur atau tahapan proses]</h2>
+<div class="steps">
+<div class="step anim d1"><p class="step-num">01</p><h3>[Tahap satu]</h3><p class="small">[Apa yang terjadi di tahap ini.]</p></div>
+<div class="step anim d2"><p class="step-num">02</p><h3>[Tahap dua]</h3><p class="small">[Apa yang terjadi di tahap ini.]</p></div>
+<div class="step anim d3"><p class="step-num">03</p><h3>[Tahap tiga]</h3><p class="small">[Apa yang terjadi di tahap ini.]</p></div>
+<div class="step anim d4"><p class="step-num">04</p><h3>[Tahap empat]</h3><p class="small">[Apa yang terjadi di tahap ini.]</p></div>
+</div>
+<div class="foot"><p class="small">[Nama] · [Judul Presentasi]</p><p class="small">08</p></div>
+</section>
+</div>
+<div class="frame">
+<section id="kutipan" class="accent" data-transition="fade">
+<div class="spacer"></div>
+<p class="quote-mark anim">“</p>
+<p class="quote anim d1">[Satu kalimat kunci atau kutipan yang ingin diingat penonton.]</p>
+<p class="attrib anim d2">— [Nama sumber, peran]</p>
+<div class="spacer"></div>
+
+</section>
+</div>
+<div class="frame">
+<section id="penutup" class="dark">
+<svg class="cover-art fade" aria-label="Pola lingkaran dan gelombang dekoratif" viewBox="0 0 820 1080" xmlns="http://www.w3.org/2000/svg"><circle cx="760" cy="540" r="460" fill="none" stroke="#132A4A" stroke-width="2"/><circle cx="760" cy="540" r="360" fill="none" stroke="#1F3D66" stroke-width="2"/><circle cx="760" cy="540" r="260" fill="none" stroke="#3498DB" stroke-width="3" stroke-dasharray="6 14"/><circle cx="760" cy="540" r="160" fill="#2EC4B6" opacity="0.9"/></svg>
+<p class="brand anim">[Logo<span class="hl">.</span>]</p>
+<div class="spacer"></div>
+<h1 class="anim d1">Terima kasih</h1>
+<p class="lead anim d2" style="margin-top:24px;max-width:1000px">[Ajakan atau pertanyaan penutup untuk diskusi.]</p>
+<div class="contacts anim d3">
+<div><p class="contact-label">Web</p><p class="contact-value">[situsmu.com]</p></div>
+<div><p class="contact-label">Media sosial</p><p class="contact-value">[@akunmu]</p></div>
+<div><p class="contact-label">Email</p><p class="contact-value">[email@kamu.com]</p></div>
+</div>
+</section>
+</div>
+</main>
+<script>
+function fit(){var s=Math.min(1,(window.innerWidth-48)/1920);document.documentElement.style.setProperty('--s',s);}
+fit();window.addEventListener('resize',fit);
+</script>
+</body>
+</html>

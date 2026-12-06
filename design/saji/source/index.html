@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saji — Kasir Rumah Makan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+:root{--accent:#B8432A;--accent-soft:#FBEFEA;--ink:#1E1B16;--muted:#5E564C;--line:#E6DED3;--bg:#F7F3EE;--ok:#2F7D4F}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Manrope',Arial,sans-serif}
+button{font:inherit;cursor:pointer;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.app{min-height:100vh;display:flex;flex-direction:column}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.body{flex:1;display:flex;flex-wrap:wrap;align-items:stretch}
+main{flex:999 1 600px;min-width:0;padding:24px;display:flex;flex-direction:column;gap:18px}
+aside{flex:1 1 380px;max-width:100%;background:#fff;border-left:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:16px}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 16px}
+.search input{flex:1;border:none;outline:none;font:inherit;font-size:16px;padding:14px 0;background:transparent;color:var(--ink)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{padding:11px 18px;border-radius:999px;font-size:15px;font-weight:700;border:1px solid var(--line);background:#fff}
+.pill[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media (max-width:1250px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.item{text-align:left;background:#fff;border:2px solid #fff;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.item.on{border-color:var(--accent)}
+.tile{aspect-ratio:16/10;width:100%;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);position:relative}
+.badge{position:absolute;top:8px;right:8px;min-width:28px;height:28px;border-radius:999px;background:var(--accent);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.name{font-weight:700;font-size:15px;line-height:1.3}
+.price{font-weight:800;font-size:15px;color:var(--accent)}
+.seg{display:flex;gap:8px;background:var(--bg);border-radius:12px;padding:4px}
+.seg button{flex:1;border:none;border-radius:9px;padding:11px;font-weight:700;font-size:14px;background:transparent}
+.seg button[aria-pressed="true"]{background:#fff}
+.lines{flex:1;min-height:200px;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.line{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #F0EAE1}
+.qbtn{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:20px;font-weight:700}
+.row{display:flex;justify-content:space-between}
+.pays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pays button{padding:13px 6px;border-radius:12px;font-weight:700;font-size:14px;border:2px solid var(--line);background:#fff}
+.pays button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.paybtn{border:none;border-radius:14px;padding:18px;font-size:18px;font-weight:800;background:var(--accent);color:#fff}
+.paybtn:disabled{background:#B5ADA2;cursor:not-allowed}
+.done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:40px 0}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div style="display:flex;align-items:center;gap:12px">
+    <span class="logo">S</span>
+    <div><p style="margin:0;font-weight:800;font-size:18px">[Nama Rumah Makan]</p><p style="margin:0;font-size:13px;color:var(--muted)">Kasir: [Nama Kasir] · Shift [Pagi]</p></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px;font-size:14px;color:var(--muted);font-weight:600">
+    <span id="clock"></span>
+    <span style="display:flex;align-items:center;gap:6px;color:var(--ok)"><span style="width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block"></span>Online</span>
+  </div>
+</header>
+
+<div class="body">
+<main>
+  <label class="search">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5E564C" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <span class="sr">Cari menu</span>
+    <input id="q" type="search" placeholder="Cari menu…">
+  </label>
+  <div id="cats" class="pills"></div>
+  <div id="menu" class="grid"></div>
+</main>
+
+<aside>
+  <div id="order">
+    <div class="row" style="align-items:baseline;margin-bottom:16px">
+      <h2 style="margin:0;font-size:22px;font-weight:800">Pesanan #<span id="no">0124</span></h2>
+      <button id="clear" type="button" style="border:none;background:none;color:var(--accent);font-weight:700;font-size:14px;padding:10px 0">Kosongkan</button>
+    </div>
+    <div id="types" class="seg" style="margin-bottom:16px"></div>
+    <label class="row" style="align-items:center;font-size:14px;font-weight:700;margin-bottom:16px">Nomor meja
+      <input id="table" type="text" value="7" style="width:72px;text-align:center;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px">
+    </label>
+  </div>
+  <div id="lines" class="lines"></div>
+  <div id="totals" style="display:flex;flex-direction:column;gap:8px;font-size:15px">
+    <div class="row" style="color:var(--muted)"><span>Subtotal</span><span id="sub"></span></div>
+    <div class="row" style="color:var(--muted)"><span id="taxLabel"></span><span id="tax"></span></div>
+    <div class="row" style="font-size:22px;font-weight:800;padding-top:8px;border-top:1px dashed #D8CEC0"><span>Total</span><span id="total"></span></div>
+  </div>
+  <div id="pays" class="pays"></div>
+  <button id="pay" type="button" class="paybtn"></button>
+  <div id="done" class="done" hidden>
+    <span style="width:72px;height:72px;border-radius:50%;background:#E3F1E8;display:flex;align-items:center;justify-content:center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2F7D4F" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+    <h2 style="margin:0;font-size:24px;font-weight:800">Pembayaran berhasil</h2>
+    <p id="doneMsg" style="margin:0;font-size:16px;color:var(--muted)"></p>
+    <div style="display:flex;gap:10px;margin-top:12px">
+      <button type="button" onclick="window.print()" style="padding:14px 20px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:15px">Cetak struk</button>
+      <button id="new" type="button" style="padding:14px 20px;border-radius:12px;border:none;background:var(--accent);color:#fff;font-weight:700;font-size:15px">Pesanan baru</button>
+    </div>
+  </div>
+</aside>
+</div>
+</div>
+
+<script>
+// ===== Pengaturan: ganti menu, harga, dan pajak di sini =====
+const TAX_RATE = 10; // persen; isi 0 kalau tidak memungut pajak
+const TILE = { Nasi: '#F3E6CF', Lauk: '#F4DCD3', Sayur: '#DDEBD6', Minuman: '#D8E6EE', Tambahan: '#ECE4F1' };
+const MENU = [
+  { id: 1, name: 'Nasi putih', cat: 'Nasi', price: 6000 },
+  { id: 2, name: 'Nasi goreng spesial', cat: 'Nasi', price: 25000 },
+  { id: 3, name: 'Nasi uduk', cat: 'Nasi', price: 10000 },
+  { id: 4, name: 'Ayam goreng', cat: 'Lauk', price: 18000 },
+  { id: 5, name: 'Ayam bakar', cat: 'Lauk', price: 20000 },
+  { id: 6, name: 'Ikan nila goreng', cat: 'Lauk', price: 22000 },
+  { id: 7, name: 'Telur balado', cat: 'Lauk', price: 7000 },
+  { id: 8, name: 'Tempe & tahu goreng', cat: 'Lauk', price: 5000 },
+  { id: 9, name: 'Sayur asem', cat: 'Sayur', price: 8000 },
+  { id: 10, name: 'Cah kangkung', cat: 'Sayur', price: 12000 },
+  { id: 11, name: 'Es teh manis', cat: 'Minuman', price: 5000 },
+  { id: 12, name: 'Es jeruk', cat: 'Minuman', price: 8000 },
+  { id: 13, name: 'Air mineral', cat: 'Minuman', price: 4000 },
+  { id: 14, name: 'Sambal', cat: 'Tambahan', price: 3000 },
+  { id: 15, name: 'Kerupuk', cat: 'Tambahan', price: 2000 }
+];
+const PAYS = ['Tunai', 'QRIS', 'Debit'];
+const TYPES = ['Makan di sini', 'Bungkus'];
+// ============================================================
+
+const S = { cat: 'Semua', q: '', cart: {}, type: 0, pay: 0, no: 124 };
+const rp = n => 'Rp ' + n.toLocaleString('id-ID');
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function add(id, d) {
+  S.cart[id] = Math.max(0, (S.cart[id] || 0) + d);
+  if (!S.cart[id]) delete S.cart[id];
+  render();
+}
+
+function render() {
+  const cats = ['Semua', ...new Set(MENU.map(m => m.cat))];
+  $('cats').innerHTML = cats.map(c => `<button type="button" class="pill" aria-pressed="${S.cat === c}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+
+  const q = S.q.trim().toLowerCase();
+  const shown = MENU.filter(m => (S.cat === 'Semua' || m.cat === S.cat) && (!q || m.name.toLowerCase().includes(q)));
+  $('menu').innerHTML = shown.length ? shown.map(m => {
+    const n = S.cart[m.id] || 0;
+    return `<button type="button" class="item${n ? ' on' : ''}" data-add="${m.id}">
+      <span class="tile" style="background:${TILE[m.cat] || '#EEE'}">[Foto]${n ? `<span class="badge">${n}</span>` : ''}</span>
+      <span class="name">${esc(m.name)}</span><span class="price">${rp(m.price)}</span></button>`;
+  }).join('') : '<p style="color:var(--muted)">Menu tidak ditemukan.</p>';
+
+  $('types').innerHTML = TYPES.map((t, i) => `<button type="button" aria-pressed="${S.type === i}" data-type="${i}">${t}</button>`).join('');
+  $('pays').innerHTML = PAYS.map((p, i) => `<button type="button" aria-pressed="${S.pay === i}" data-pay="${i}">${p}</button>`).join('');
+
+  const lines = MENU.filter(m => S.cart[m.id]);
+  $('lines').innerHTML = lines.length ? lines.map(m => `<div class="line">
+      <div style="flex:1;min-width:0"><p style="margin:0;font-weight:700;font-size:15px">${esc(m.name)}</p><p style="margin:2px 0 0;font-size:13px;color:var(--muted)">${rp(m.price)}</p></div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <button type="button" class="qbtn" aria-label="Kurangi ${esc(m.name)}" data-dec="${m.id}">−</button>
+        <span style="min-width:24px;text-align:center;font-weight:800">${S.cart[m.id]}</span>
+        <button type="button" class="qbtn" aria-label="Tambah ${esc(m.name)}" data-add="${m.id}">+</button>
+      </div>
+      <span style="width:92px;text-align:right;font-weight:800;font-size:15px">${rp(m.price * S.cart[m.id])}</span></div>`).join('')
+    : '<p style="margin:auto;padding:40px 0;text-align:center;font-size:15px;color:var(--muted)">Belum ada pesanan.<br>Ketuk menu untuk menambahkan.</p>';
+
+  const sub = lines.reduce((a, m) => a + m.price * S.cart[m.id], 0);
+  const tax = Math.round(sub * TAX_RATE / 100);
+  S.total = sub + tax;
+  $('sub').textContent = rp(sub);
+  $('taxLabel').textContent = `Pajak (${TAX_RATE}%)`;
+  $('tax').textContent = rp(tax);
+  $('total').textContent = rp(S.total);
+  $('pay').disabled = !lines.length;
+  $('pay').textContent = lines.length ? 'Bayar ' + rp(S.total) : 'Pilih menu dulu';
+  $('no').textContent = String(S.no).padStart(4, '0');
+  $('table').disabled = S.type === 1;
+}
+
+function setPaid(on) {
+  ['order', 'lines', 'totals', 'pays', 'pay'].forEach(id => $(id).hidden = on);
+  $('done').hidden = !on;
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.cat) { S.cat = b.dataset.cat; render(); }
+  else if (b.dataset.add) add(+b.dataset.add, 1);
+  else if (b.dataset.dec) add(+b.dataset.dec, -1);
+  else if (b.dataset.type) { S.type = +b.dataset.type; render(); }
+  else if (b.dataset.pay) { S.pay = +b.dataset.pay; render(); }
+});
+$('q').addEventListener('input', e => { S.q = e.target.value; render(); });
+$('clear').onclick = () => { S.cart = {}; render(); };
+$('pay').onclick = () => {
+  $('doneMsg').textContent = `${rp(S.total)} lewat ${PAYS[S.pay]} · ${S.type ? 'Bungkus' : 'Meja ' + ($('table').value || '-')}`;
+  setPaid(true);
+};
+$('new').onclick = () => { S.cart = {}; S.type = 0; S.pay = 0; S.no++; setPaid(false); render(); };
+
+function tick() {
+  $('clock').textContent = new Date().toLocaleString('id-ID', { weekday: 'long', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+}
+tick(); setInterval(tick, 30000);
+render();
+</script>
+</body>
+</html>
