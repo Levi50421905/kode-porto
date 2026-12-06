@@ -1,5 +1,7 @@
 # Saji — Aplikasi Kasir Rumah Makan
 
+Dokumentasi: [levialfrz.netlify.app](https://levialfrz.netlify.app/assets/project/Design/dokumentasi/saji.html) · Demo: [levialfrz.netlify.app/demo/saji](https://levialfrz.netlify.app/demo/saji/)
+
 Desain aplikasi kasir (POS) untuk rumah makan, dibuat untuk tablet landscape. Versi HTML-nya sudah bisa dicoba: pilih menu, ubah jumlah, pilih cara bayar, dan selesaikan pesanan.
 
 ![Cover](cover.png)

@@ -36,10 +36,10 @@ Kategori folder mengikuti kategori di website: `web`, `mobile`, `desktop`, dan `
 |---|---|---|---|
 | Web Galeri Foto Pribadi (CRUD CodeIgniter 3) | Web | [`web/crud-ci3`](web/crud-ci3) | - |
 | Web Manajemen Tugas | Web | [`web/todolist`](web/todolist) | [my-todolist-ar.netlify.app](https://my-todolist-ar.netlify.app/) |
-| Arus — Template Presentasi | Desain | [`design/arus`](design/arus) | [PDF](design/arus/source/arus.pdf) |
-| Lentera — Template Portofolio | Desain | [`design/lentera`](design/lentera) | - |
-| Netra — Template Web Product Specialist Oftalmologi | Desain | [`design/netra`](design/netra) | - |
-| Saji — Aplikasi Kasir Rumah Makan | Desain | [`design/saji`](design/saji) | - |
+| Arus — Template Presentasi | Desain | [`design/arus`](design/arus) | [Demo](https://levialfrz.netlify.app/demo/arus/) |
+| Lentera — Template Portofolio | Desain | [`design/lentera`](design/lentera) | [Demo](https://levialfrz.netlify.app/demo/lentera/) |
+| Netra — Template Web Product Specialist Oftalmologi | Desain | [`design/netra`](design/netra) | [Demo](https://levialfrz.netlify.app/demo/netra/) |
+| Saji — Aplikasi Kasir Rumah Makan | Desain | [`design/saji`](design/saji) | [Demo](https://levialfrz.netlify.app/demo/saji/) |
 
 ### Punya repository sendiri
 

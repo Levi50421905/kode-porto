@@ -1,5 +1,7 @@
 # Arus — Template Presentasi
 
+Dokumentasi: [levialfrz.netlify.app](https://levialfrz.netlify.app/assets/project/Design/dokumentasi/arus.html) · Demo: [levialfrz.netlify.app/demo/arus](https://levialfrz.netlify.app/demo/arus/)
+
 Template presentasi 10 slide dengan palet navy dan turquoise. Cocok untuk presentasi kuliah, pitch proyek, atau materi teknologi yang ingin tampil rapi tanpa terlihat ramai.
 
 ![Cover](cover.png)

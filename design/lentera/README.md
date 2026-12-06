@@ -1,5 +1,7 @@
 # Lentera — Template Portofolio
 
+Dokumentasi: [levialfrz.netlify.app](https://levialfrz.netlify.app/assets/project/Design/dokumentasi/lentera.html) · Demo: [levialfrz.netlify.app/demo/lentera](https://levialfrz.netlify.app/demo/lentera/)
+
 Template website portofolio satu halaman: perkenalan, karya pilihan, tentang, tulisan terbaru, dan kontak. Responsif sampai layar HP.
 
 ![Cover](cover.png)
