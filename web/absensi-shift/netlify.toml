@@ -1,0 +1,3 @@
+# Situs statis: tidak ada build, halaman langsung dari folder ini.
+[build]
+  publish = "."
