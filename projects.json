@@ -2,7 +2,7 @@
   "$schema": "./projects.schema.json",
   "repository": "https://github.com/Levi50421905/kode-porto",
   "rawBase": "https://raw.githubusercontent.com/Levi50421905/kode-porto/main",
-  "updated": "2026-12-06",
+  "updated": "2026-12-08",
   "projects": [
     {
       "id": "todolist",
@@ -44,6 +44,25 @@
       "demoLink": "",
       "docsLink": "https://levialfrz.netlify.app/assets/project/Web/Dokumentasi/crud-ci3.html",
       "files": []
+    },
+    {
+      "id": "absensi-shift",
+      "title": "Prototipe Absensi Shift (Pengawas Grup)",
+      "category": "web",
+      "type": "code",
+      "path": "web/absensi-shift",
+      "description": "Kerangka fitur aplikasi absensi untuk pengawas satu grup shift: absen masuk/pulang dengan hitungan terlambat & pulang duluan, izin/sakit/cuti, produksi & kesalahan per karyawan, kalender shift, dan rekap bulanan/tahunan yang bisa diunduh ke Excel. Satu file HTML tanpa build.",
+      "techStack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "SheetJS"
+      ],
+      "date": "2026-12-08",
+      "demoLink": "",
+      "docsLink": "",
+      "files": [],
+      "cover": "web/absensi-shift/cover.png"
     },
     {
       "id": "todo-app",
