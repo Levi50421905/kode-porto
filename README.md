@@ -11,6 +11,7 @@ Repo ini juga jadi **katalog** semua karya yang sudah jadi. Karya tanpa reposito
 ```
 kode-porto/
 ├── web/             # Proyek web
+│   ├── absensi-shift/ # Prototipe Absensi Shift (Pengawas Grup)
 │   ├── crud-ci3/    # Web Galeri Foto Pribadi (CodeIgniter 3)
 │   └── todolist/    # Web Manajemen Tugas
 ├── mobile/          # Proyek aplikasi mobile
@@ -36,6 +37,7 @@ Kategori folder mengikuti kategori di website: `web`, `mobile`, `desktop`, dan `
 |---|---|---|---|
 | Web Galeri Foto Pribadi (CRUD CodeIgniter 3) | Web | [`web/crud-ci3`](web/crud-ci3) | - |
 | Web Manajemen Tugas | Web | [`web/todolist`](web/todolist) | [my-todolist-ar.netlify.app](https://my-todolist-ar.netlify.app/) |
+| Prototipe Absensi Shift (Pengawas Grup) | Web | [`web/absensi-shift`](web/absensi-shift) | - |
 | Arus — Template Presentasi | Desain | [`design/arus`](design/arus) | [Demo](https://levialfrz.netlify.app/demo/arus/) |
 | Lentera — Template Portofolio | Desain | [`design/lentera`](design/lentera) | [Demo](https://levialfrz.netlify.app/demo/lentera/) |
 | Netra — Template Web Product Specialist Oftalmologi | Desain | [`design/netra`](design/netra) | [Demo](https://levialfrz.netlify.app/demo/netra/) |
