@@ -64,7 +64,13 @@ jobs:
           working-directory: mobile/kago
           script: ./gradlew :app:connectedDebugAndroidTest --console=plain
       - uses: actions/upload-artifact@v4
-        if: failure()
+        if: always()
         with:
           name: kago-device-test-report
-          path: mobile/kago/app/build/reports/androidTests
+          path: |
+            mobile/kago/app/build/reports/androidTests
+            mobile/kago/app/build/outputs/connected_android_test_additional_output
+      # SEMENTARA: tangkapan layar lewat log
+      - if: always()
+        run: |
+          for f in $(find app/build/outputs/connected_android_test_additional_output -name '*.jpg'); do echo "IMG $(basename $f) $(base64 -w0 $f)"; done

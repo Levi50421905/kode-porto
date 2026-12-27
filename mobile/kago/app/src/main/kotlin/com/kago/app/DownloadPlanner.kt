@@ -51,8 +51,8 @@ class DownloadPlan internal constructor(
     val qualities: List<Quality>,
     private val helper: DownloadHelper?,
 ) {
-    fun request(quality: Quality): DownloadRequest {
-        val data = DownloadMeta(info.title, quality.label, info.container).encode()
+    fun request(quality: Quality, title: String = info.title): DownloadRequest {
+        val data = DownloadMeta(title, quality.label, info.container).encode()
         if (helper == null) {
             return DownloadRequest.Builder(info.url, info.url.toUri())
                 .setMimeType(info.container.mimeType)

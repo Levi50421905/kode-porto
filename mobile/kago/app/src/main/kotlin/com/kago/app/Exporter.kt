@@ -1,12 +1,11 @@
 package com.kago.app
 
 import android.content.Context
-import android.net.Uri
-import android.provider.DocumentsContract
 import androidx.media3.common.util.Clock
 import androidx.media3.datasource.DataSourceInputStream
 import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.cache.CacheDataSource
+import androidx.media3.exoplayer.offline.Download
 import androidx.media3.exoplayer.offline.DownloadRequest
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.transformer.Composition
@@ -21,6 +20,8 @@ import com.kago.core.FileNames
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -38,74 +39,99 @@ import java.io.OutputStream
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
-sealed interface ExportState {
+sealed interface SaveState {
     /** [percent] null berarti masih menunggu atau belum bisa dihitung. */
-    data class Running(val percent: Int?) : ExportState
-    data object Done : ExportState
-    data class Failed(val message: String) : ExportState
+    data class Running(val percent: Int?) : SaveState
+    data class Failed(val message: String) : SaveState
 }
 
-/** Menyalin hasil unduhan ke folder SAF. HLS/DASH digabung menjadi satu MP4 lebih dulu. */
+/**
+ * Memindahkan unduhan yang selesai dari data internal Media3 menjadi berkas biasa, secara otomatis.
+ * HLS/DASH digabung menjadi satu MP4 lebih dulu. Data internal baru dihapus setelah berkas tercatat,
+ * jadi proses yang mati di tengah jalan akan diulang saat aplikasi dibuka lagi.
+ */
 class Exporter(
     private val context: Context,
     private val source: CacheDataSource.Factory,
+    private val outputs: OutputStore,
+    private val history: HistoryStore,
+    private val downloads: DownloadRepository,
     private val scope: CoroutineScope,
 ) {
-    private val _states = MutableStateFlow<Map<String, ExportState>>(emptyMap())
-    val states: StateFlow<Map<String, ExportState>> = _states.asStateFlow()
+    private val _states = MutableStateFlow<Map<String, SaveState>>(emptyMap())
+    val states: StateFlow<Map<String, SaveState>> = _states.asStateFlow()
 
-    // Satu ekspor pada satu waktu supaya memori dan ruang sementara tidak melonjak.
+    private val jobs = HashMap<String, Job>()
+
+    // Satu penyimpanan pada satu waktu supaya memori dan ruang sementara tidak melonjak.
     private val mutex = Mutex()
 
-    fun start(item: DownloadItem, folder: Uri) {
-        if (_states.value[item.id] is ExportState.Running) return
-        set(item.id, ExportState.Running(null))
+    init {
         scope.launch {
-            val result = try {
-                mutex.withLock { exportToFolder(item, folder) }
-                ExportState.Done
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                ExportState.Failed(e.message ?: e.javaClass.simpleName)
+            downloads.items.collect { items ->
+                items.filter { it.state == Download.STATE_COMPLETED && it.id !in _states.value }.forEach(::save)
             }
-            set(item.id, result)
         }
     }
 
-    fun forget(id: String) = _states.update { it - id }
+    /** Dipanggil otomatis; dipakai ulang sebagai "coba simpan lagi" setelah gagal. */
+    fun save(item: DownloadItem) {
+        if (_states.value[item.id] is SaveState.Running) return
+        if (history.existing(item.id) != null) {
+            downloads.remove(item.id)
+            return
+        }
+        set(item.id, SaveState.Running(null))
+        jobs[item.id] = scope.launch {
+            try {
+                val saved = mutex.withLock { store(item) }
+                history.add(saved)
+                downloads.remove(item.id)
+                jobs.remove(item.id)
+                _states.update { it - item.id }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                set(item.id, SaveState.Failed(DownloadErrors.describe(e)))
+            }
+        }
+    }
 
-    private fun set(id: String, state: ExportState) = _states.update { it + (id to state) }
+    fun cancel(id: String) {
+        jobs.remove(id)?.cancel()
+        _states.update { it - id }
+    }
 
-    private suspend fun exportToFolder(item: DownloadItem, folder: Uri) {
+    private fun set(id: String, state: SaveState) = _states.update { it + (id to state) }
+
+    private suspend fun store(item: DownloadItem): SavedFile {
         val container = item.meta.container
         val mime = if (container.isAdaptive) "video/mp4" else container.mimeType
         val extension = if (container.isAdaptive) "mp4" else container.extension
-        val name = "${FileNames.sanitize(item.meta.title).ifEmpty { "video" }}.$extension"
+        val name = "${FileNames.sanitize(item.meta.title).ifEmpty { "media" }}.$extension"
 
-        val resolver = context.contentResolver
-        val target = withContext(Dispatchers.IO) {
-            val parent = DocumentsContract.buildDocumentUriUsingTree(
-                folder, DocumentsContract.getTreeDocumentId(folder),
-            )
-            DocumentsContract.createDocument(resolver, parent, mime, name)
-        } ?: throw IOException("Folder tujuan menolak berkas baru")
-
+        var target: OutputStore.Target? = null
         try {
-            write(item.request, container.isAdaptive, { set(item.id, ExportState.Running(it)) }) {
-                resolver.openOutputStream(target, "w") ?: throw IOException("Berkas tujuan tidak bisa dibuka")
+            write(item.request, container.isAdaptive, { set(item.id, SaveState.Running(it)) }) {
+                // Berkas tujuan baru dibuat ketika datanya siap ditulis.
+                outputs.create(name, mime).also { target = it }.open()
+            }
+            val done = checkNotNull(target)
+            return withContext(Dispatchers.IO) {
+                done.commit()
+                val (finalName, size) = outputs.describe(done.uri) ?: throw IOException("Berkas hasil tidak ditemukan.")
+                SavedFile(item.id, finalName, "${extension.uppercase()} · ${item.meta.quality}", mime, size, done.uri)
             }
         } catch (e: Exception) {
-            // Jangan tinggalkan berkas setengah jadi.
-            runCatching { DocumentsContract.deleteDocument(resolver, target) }
+            withContext(NonCancellable + Dispatchers.IO) { runCatching { target?.abort?.invoke() } }
             throw e
         }
     }
 
-    suspend fun write(
+    private suspend fun write(
         request: DownloadRequest,
         adaptive: Boolean,
-        onProgress: (Int) -> Unit = {},
+        onProgress: (Int) -> Unit,
         output: () -> OutputStream,
     ) {
         if (!adaptive) {
@@ -117,7 +143,7 @@ class Exporter(
             }
             return
         }
-        val temporary = withContext(Dispatchers.IO) { File.createTempFile("export", ".mp4", context.cacheDir) }
+        val temporary = withContext(Dispatchers.IO) { File.createTempFile(TEMPORARY, ".mp4", context.cacheDir) }
         try {
             mergeToMp4(request, temporary, onProgress)
             withContext(Dispatchers.IO) {
@@ -169,7 +195,7 @@ class Exporter(
                     exportException: ExportException,
                 ) {
                     continuation.resumeWithException(
-                        IOException("Gagal menggabungkan: ${exportException.errorCodeName}", exportException)
+                        IOException("Gagal menggabungkan segmen: ${exportException.errorCodeName}")
                     )
                 }
             })
@@ -177,7 +203,13 @@ class Exporter(
             start(EditedMediaItem.Builder(request.toMediaItem()).build(), file.path)
         }
 
-    private companion object {
-        const val BUFFER = 256 * 1024
+    companion object {
+        private const val BUFFER = 256 * 1024
+        private const val TEMPORARY = "export"
+
+        /** Sisa penggabungan dari proses yang mati. Panggil sebelum ada penyimpanan berjalan. */
+        fun deleteLeftovers(context: Context) {
+            context.cacheDir.listFiles { file -> file.name.startsWith(TEMPORARY) }?.forEach(File::delete)
+        }
     }
 }

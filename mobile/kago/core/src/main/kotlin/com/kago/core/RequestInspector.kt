@@ -37,16 +37,11 @@ class RequestInspector(private val capacity: Int = 300) {
     @Synchronized
     fun snapshot(): List<ObservedRequest> = entries.values.toList()
 
-    /** Kandidat untuk [MediaDetector]; manifest didahulukan. */
-    fun candidates(): List<String> = snapshot()
-        .filter { it.method == "GET" && it.kind in setOf(RequestKind.MANIFEST, RequestKind.MEDIA_FILE) }
-        .sortedBy { it.kind }
-        .map { it.url }
-
     @Synchronized
     fun clear() = entries.clear()
 
     companion object {
+        private val PLAYER = setOf("video", "audio")
         private val SECRET = setOf("cookie", "authorization", "proxy-authorization")
         private val SECRET_PART = Regex("token|secret|api-?key|csrf|session", RegexOption.IGNORE_CASE)
 
@@ -61,9 +56,11 @@ class RequestInspector(private val capacity: Int = 300) {
                 .firstOrNull { it.key.equals("Sec-Fetch-Dest", ignoreCase = true) }?.value
             return when (path.substringAfterLast('/').substringAfterLast('.', "").lowercase()) {
                 "m3u8", "mpd" -> RequestKind.MANIFEST
-                "mp4", "m4v", "webm" -> RequestKind.MEDIA_FILE
-                "ts", "m4s", "m4a", "aac", "cmfv", "cmfa" -> RequestKind.SEGMENT
-                else -> if (destination == "video") RequestKind.MEDIA_FILE else RequestKind.OTHER
+                "mp4", "m4v", "webm", "mp3", "ogg", "oga", "opus", "flac", "wav" -> RequestKind.MEDIA_FILE
+                "ts", "m4s", "cmfv", "cmfa" -> RequestKind.SEGMENT
+                // Bisa berkas audio utuh, bisa juga potongan HLS/DASH; tujuan request membedakannya.
+                "m4a", "aac" -> if (destination in PLAYER) RequestKind.MEDIA_FILE else RequestKind.SEGMENT
+                else -> if (destination in PLAYER) RequestKind.MEDIA_FILE else RequestKind.OTHER
             }
         }
     }

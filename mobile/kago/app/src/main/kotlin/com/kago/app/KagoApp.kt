@@ -34,6 +34,10 @@ class AppGraph(context: Context) {
     private val http = OkHttpClient.Builder()
         .connectTimeout(20, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
+        // Identitas yang jujur; Kago tidak menyamar sebagai browser.
+        .addInterceptor { chain ->
+            chain.proceed(chain.request().newBuilder().header("User-Agent", USER_AGENT).build())
+        }
         .build()
     val detector = MediaDetector(http)
     val upstream = OkHttpDataSource.Factory(http)
@@ -43,7 +47,7 @@ class AppGraph(context: Context) {
     private val cache = SimpleCache(File(context.filesDir, "downloads"), NoOpCacheEvictor(), database)
 
     /** Hanya membaca hasil unduhan; tidak pernah mengambil dari jaringan. */
-    val offlineSource: CacheDataSource.Factory = CacheDataSource.Factory()
+    private val offlineSource: CacheDataSource.Factory = CacheDataSource.Factory()
         .setCache(cache)
         .setUpstreamDataSourceFactory(null)
         .setCacheWriteDataSinkFactory(null)
@@ -57,7 +61,18 @@ class AppGraph(context: Context) {
 
     val planner = DownloadPlanner(context, upstream)
     val downloads = DownloadRepository(context, downloadManager, scope)
-    val exporter = Exporter(context, offlineSource, scope)
+    val outputs = OutputStore(context, settings)
+    val history = HistoryStore(context)
+    val exporter: Exporter
+
+    init {
+        Exporter.deleteLeftovers(context)
+        exporter = Exporter(context, offlineSource, outputs, history, downloads, scope)
+    }
+
+    private companion object {
+        const val USER_AGENT = "Kago/${BuildConfig.VERSION_NAME} (Android)"
+    }
 }
 
 class Settings(context: Context) {
@@ -67,6 +82,7 @@ class Settings(context: Context) {
         get() = preferences.getInt("parallel", 3)
         set(value) = preferences.edit { putInt("parallel", value.coerceIn(1, 5)) }
 
+    /** Folder SAF pilihan pengguna; null berarti Download/Kago. */
     var exportFolder: Uri?
         get() = preferences.getString("folder", null)?.toUri()
         set(value) = preferences.edit { putString("folder", value?.toString()) }

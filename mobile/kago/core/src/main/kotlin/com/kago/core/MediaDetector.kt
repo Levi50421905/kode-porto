@@ -22,29 +22,32 @@ class MediaDetector(private val client: OkHttpClient) {
             401, 403, 451 -> return Detection.AccessDenied(head.code)
             else -> return Detection.Unsupported("Server menjawab HTTP ${head.code}")
         }
-        return when (Sniffer.sniff(head.bytes, head.contentType)) {
-            Sniffer.Content.MP4 -> progressive(head, Container.MP4)
-            Sniffer.Content.WEBM -> progressive(head, Container.WEBM)
-            Sniffer.Content.HLS -> hls(head)
-            Sniffer.Content.DASH -> dash(head)
-            Sniffer.Content.HTML -> {
+        return when (val content = Sniffer.sniff(head.bytes, head.contentType)) {
+            is Sniffer.Content.Media -> when (content.container) {
+                Container.HLS -> hls(head)
+                Container.DASH -> dash(head)
+                else -> progressive(head, content.container)
+            }
+            Sniffer.Content.Html -> {
                 val html = fullText(head, truncate = true).orEmpty()
                 Detection.Page(
                     head.url.toString(),
                     PageExtractor.extract(html, head.url.toString()),
                 )
             }
-            Sniffer.Content.OTHER -> Detection.Unsupported(
+            Sniffer.Content.Other -> Detection.Unsupported(
                 "Format tidak dikenali (${head.contentType ?: "tanpa Content-Type"})"
             )
         }
     }
 
     private fun progressive(head: Fetched, container: Container): Detection {
-        val protection = if (container == Container.MP4) {
-            Mp4Protection.inspect(head.total) { offset, length -> read(head, offset, length) }
-        } else {
-            Protection.UNKNOWN
+        val protection = when (container) {
+            Container.MP4, Container.M4A ->
+                Mp4Protection.inspect(head.total) { offset, length -> read(head, offset, length) }
+            Container.WEBM -> Protection.UNKNOWN
+            // Format audio polos ini tidak punya mekanisme enkripsi standar.
+            else -> Protection.NONE
         }
         return media(head, container, protection, isLive = false)
     }
@@ -87,7 +90,7 @@ class MediaDetector(private val client: OkHttpClient) {
     private fun playlist(url: HttpUrl): HlsPlaylist? = runCatching {
         val response = fetch(url, 0, PREFIX_BYTES)
         if (response.code != 200 && response.code != 206) return null
-        if (Sniffer.sniff(response.bytes, null) != Sniffer.Content.HLS) return null
+        if (Sniffer.sniff(response.bytes, null) != Sniffer.Content.Media(Container.HLS)) return null
         fullText(response)?.let { HlsPlaylist.parse(response.url, it) }
     }.getOrNull()
 

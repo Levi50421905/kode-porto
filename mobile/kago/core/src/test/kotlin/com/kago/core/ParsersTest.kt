@@ -40,6 +40,7 @@ class ParsersTest {
             """
             #EXTM3U
             #EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="a",NAME="x, y",URI="audio/en.m3u8"
+            #EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="s",NAME="id",URI="sub/id.m3u8"
             #EXT-X-STREAM-INF:BANDWIDTH=1,AUDIO="a"
             low.m3u8
 
@@ -107,8 +108,7 @@ class ParsersTest {
         assertEquals(3, snapshot.size)
         assertEquals(mapOf("Cookie" to "•••", "Accept" to "*/*"), snapshot.first().headers)
         assertEquals(
-            listOf("https://a.example/m.m3u8", "https://a.example/f"),
-            inspector.candidates(),
+            listOf(RequestKind.MANIFEST, RequestKind.SEGMENT, RequestKind.MEDIA_FILE), snapshot.map { it.kind },
         )
     }
 }

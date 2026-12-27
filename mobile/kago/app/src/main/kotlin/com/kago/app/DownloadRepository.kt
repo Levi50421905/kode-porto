@@ -22,6 +22,8 @@ data class DownloadItem(
     val percent: Float?,
     val bytes: Long,
     val startedAt: Long,
+    /** Penyebab kegagalan terakhir, bila [state] gagal. */
+    val error: String?,
 ) {
     val id: String get() = request.id
 }
@@ -34,6 +36,12 @@ class DownloadRepository(
     private val _items = MutableStateFlow<List<DownloadItem>>(emptyList())
     val items: StateFlow<List<DownloadItem>> = _items.asStateFlow()
 
+    private val _waitingForNetwork = MutableStateFlow(manager.isWaitingForRequirements)
+    val waitingForNetwork: StateFlow<Boolean> = _waitingForNetwork.asStateFlow()
+
+    /** Media3 hanya menyerahkan penyebabnya sekali lewat event, jadi disimpan di sini. */
+    private val errors = HashMap<String, String>()
+
     init {
         manager.addListener(object : DownloadManager.Listener {
             override fun onInitialized(downloadManager: DownloadManager) = reload()
@@ -42,10 +50,20 @@ class DownloadRepository(
                 downloadManager: DownloadManager,
                 download: Download,
                 finalException: Exception?,
-            ) = update(download)
+            ) {
+                if (download.state == Download.STATE_FAILED) {
+                    errors[download.request.id] = DownloadErrors.describe(finalException)
+                }
+                update(download)
+            }
 
             override fun onDownloadRemoved(downloadManager: DownloadManager, download: Download) {
+                errors.remove(download.request.id)
                 _items.value = _items.value.filterNot { it.id == download.request.id }
+            }
+
+            override fun onWaitingForRequirementsChanged(downloadManager: DownloadManager, waiting: Boolean) {
+                _waitingForNetwork.value = waiting
             }
         })
         if (manager.isInitialized) reload()
@@ -97,8 +115,8 @@ class DownloadRepository(
     private fun stopReason(id: String, reason: Int) =
         DownloadService.sendSetStopReason(context, KagoDownloadService::class.java, id, reason, false)
 
-    fun remove(id: String) =
-        DownloadService.sendRemoveDownload(context, KagoDownloadService::class.java, id, false)
+    /** Langsung ke manager: juga dipanggil di latar belakang, saat service tidak boleh dimulai. */
+    fun remove(id: String) = manager.removeDownload(id)
 
     /** Melanjutkan antrean yang terhenti karena proses dimatikan. Panggil saat aplikasi terlihat. */
     fun resumeQueue() = DownloadService.start(context, KagoDownloadService::class.java)
@@ -114,6 +132,11 @@ class DownloadRepository(
         percent = percentDownloaded.takeIf { it >= 0 },
         bytes = bytesDownloaded,
         startedAt = startTimeMs,
+        error = if (state == Download.STATE_FAILED) {
+            errors[request.id] ?: "Unduhan gagal pada sesi sebelumnya. Coba lagi."
+        } else {
+            null
+        },
     )
 
     private companion object {

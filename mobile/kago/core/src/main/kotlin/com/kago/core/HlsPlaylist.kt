@@ -28,7 +28,9 @@ class HlsPlaylist private constructor(
                             ?.let(base::resolve)?.let(children::add)
 
                     line.startsWith("#EXT-X-MEDIA:") ->
-                        attributes(line)["URI"]?.let(base::resolve)?.let(children::add)
+                        // Subtitle tidak ikut diunduh, jadi tidak boleh menggagalkan pemeriksaan.
+                        attributes(line).takeIf { it["TYPE"] != "SUBTITLES" }
+                            ?.get("URI")?.let(base::resolve)?.let(children::add)
                 }
             }
             return HlsPlaylist(

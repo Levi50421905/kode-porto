@@ -4,7 +4,13 @@ enum class Container(val mimeType: String, val extension: String) {
     MP4("video/mp4", "mp4"),
     WEBM("video/webm", "webm"),
     HLS("application/x-mpegURL", "m3u8"),
-    DASH("application/dash+xml", "mpd");
+    DASH("application/dash+xml", "mpd"),
+    M4A("audio/mp4", "m4a"),
+    MP3("audio/mpeg", "mp3"),
+    AAC("audio/aac", "aac"),
+    OGG("audio/ogg", "ogg"),
+    FLAC("audio/flac", "flac"),
+    WAV("audio/x-wav", "wav");
 
     val isAdaptive: Boolean get() = this == HLS || this == DASH
 }
