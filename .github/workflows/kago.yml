@@ -70,7 +70,3 @@ jobs:
           path: |
             mobile/kago/app/build/reports/androidTests
             mobile/kago/app/build/outputs/connected_android_test_additional_output
-      # SEMENTARA: tangkapan layar lewat log
-      - if: always()
-        run: |
-          find app/build/outputs/connected_android_test_additional_output -name '*.jpg' -print0 | while IFS= read -r -d '' f; do echo "IMG $(basename "$f") $(base64 -w0 "$f")"; done
