@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kago</string>
+    <string name="channel_downloads">Unduhan</string>
+    <string name="channel_downloads_description">Progres unduhan yang sedang berjalan</string>
+</resources>

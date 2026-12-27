@@ -1,6 +1,8 @@
 # Mobile
 
-Proyek aplikasi mobile yang kodenya dibagikan lewat repo ini. Belum ada isinya.
+Proyek aplikasi mobile yang kodenya dibagikan lewat repo ini.
+
+- [`kago`](kago): pendeteksi dan pengunduh media untuk Android (tahap awal)
 
 Proyek mobile yang punya repository sendiri tidak disalin ke sini, cukup didaftarkan di [`projects.json`](../projects.json) dan di tabel [README utama](../README.md#punya-repository-sendiri).
 
