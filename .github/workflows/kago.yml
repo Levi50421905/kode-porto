@@ -73,4 +73,4 @@ jobs:
       # SEMENTARA: tangkapan layar lewat log
       - if: always()
         run: |
-          for f in $(find app/build/outputs/connected_android_test_additional_output -name '*.jpg'); do echo "IMG $(basename $f) $(base64 -w0 $f)"; done
+          find app/build/outputs/connected_android_test_additional_output -name '*.jpg' -print0 | while IFS= read -r -d '' f; do echo "IMG $(basename "$f") $(base64 -w0 "$f")"; done

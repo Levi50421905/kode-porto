@@ -61,6 +61,9 @@ class BrowserController(
     val state: StateFlow<BrowserState> = _state.asStateFlow()
 
     private val loops = RedirectLoopGuard()
+
+    /** Pengalihan otomatis ditolak sampai pengguna sendiri bernavigasi lagi. */
+    private var looping = false
     private var webView: WebView? = null
     private var popup: WebView? = null
     private var fullscreenCallback: WebChromeClient.CustomViewCallback? = null
@@ -90,7 +93,7 @@ class BrowserController(
     }
 
     fun open(url: String) {
-        loops.reset()
+        allowRedirects()
         _state.update { it.copy(url = url, error = null, notice = null) }
         (webView ?: create().also { webView = it }).loadUrl(url)
     }
@@ -107,7 +110,7 @@ class BrowserController(
             return true
         }
         val view = webView?.takeIf { it.canGoBack() } ?: return false
-        loops.reset()
+        allowRedirects()
         _state.update { it.copy(error = null, notice = null) }
         view.goBack()
         return true
@@ -123,6 +126,11 @@ class BrowserController(
             is BrowserNotice.OpenApp -> openApp(activity, notice.uri)
             is BrowserNotice.Info, null -> Unit
         }
+    }
+
+    private fun allowRedirects() {
+        looping = false
+        loops.reset()
     }
 
     private fun openApp(activity: Activity, uri: String) {
@@ -182,6 +190,12 @@ class BrowserController(
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
             val target = request.url.toString()
             if (!request.isForMainFrame) return request.url.scheme !in WEB_SCHEMES
+            if (request.hasGesture()) {
+                allowRedirects()
+            } else if (looping) {
+                notify(BrowserNotice.Info("Halaman terus mengalihkan dirinya, jadi pengalihan dihentikan."))
+                return true
+            }
             val decision = NavigationPolicy.mainFrame(
                 current = view.url,
                 target = target,
@@ -205,12 +219,9 @@ class BrowserController(
         }
 
         override fun onPageStarted(view: WebView, url: String, favicon: Bitmap?) {
-            if (loops.onPageStarted()) {
-                view.stopLoading()
-                loops.reset()
-                notify(BrowserNotice.Info("Halaman terus mengalihkan dirinya, jadi pemuatan dihentikan."))
-                return
-            }
+            // Halaman ini sudah termuat dan skripnya berjalan, jadi yang dihentikan adalah
+            // navigasi berikutnya di shouldOverrideUrlLoading.
+            if (loops.onPageStarted()) looping = true
             _state.update { it.copy(url = url, title = "", progress = 0, error = null) }
         }
 

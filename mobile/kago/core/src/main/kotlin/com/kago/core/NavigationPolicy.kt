@@ -64,7 +64,7 @@ class RedirectLoopGuard(
 ) {
     private val starts = ArrayDeque<Long>()
 
-    /** Panggil setiap halaman mulai dimuat. True berarti pemuatan harus dihentikan. */
+    /** Panggil setiap halaman mulai dimuat. True berarti pengalihan berikutnya harus ditolak. */
     fun onPageStarted(): Boolean {
         val now = clock()
         starts.addLast(now)

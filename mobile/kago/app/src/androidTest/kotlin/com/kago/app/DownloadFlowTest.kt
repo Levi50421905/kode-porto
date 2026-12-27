@@ -168,14 +168,15 @@ class DownloadFlowTest {
         try {
             shell("svc wifi disable")
             shell("svc data disable")
-            withTimeout(30_000) { graph.downloads.waitingForNetwork.first { it } }
+            withTimeout(30_000) { while (graph.downloadManager.notMetRequirements == 0) delay(100) }
             val id = enqueue(plan)
-            item(id) { it.state == Download.STATE_QUEUED }
+            withTimeout(30_000) { graph.downloads.waitingForNetwork.first { it } }
             delay(1_500)
             assertEquals(Download.STATE_QUEUED, graph.downloads.items.value.single { it.id == id }.state)
             shell("svc wifi enable")
             shell("svc data enable")
             assertArrayEquals(server.asset("clip.mp4"), bytes(saved(id)))
+            assertFalse(graph.downloads.waitingForNetwork.value)
         } finally {
             shell("svc wifi enable")
             shell("svc data enable")
